@@ -1,0 +1,223 @@
+{
+  "app": {
+    "name": "MMS",
+    "fullName": "Sistema de Gestión de Mantenimiento"
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "requests": "Solicitudes",
+    "kanban": "Tablero Kanban",
+    "listView": "Vista de Lista",
+    "calendar": "Calendario",
+    "equipment": "Equipos",
+    "teams": "Equipos de Trabajo",
+    "reports": "Informes",
+    "logout": "Cerrar Sesión",
+    "profile": "Perfil",
+    "settings": "Configuración"
+  },
+  "auth": {
+    "login": "Iniciar Sesión",
+    "register": "Registrarse",
+    "email": "Correo Electrónico",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar Contraseña",
+    "username": "Nombre de Usuario",
+    "rememberMe": "Recordarme",
+    "forgotPassword": "¿Olvidó su contraseña?",
+    "noAccount": "¿No tiene una cuenta?",
+    "hasAccount": "¿Ya tiene una cuenta?",
+    "signUp": "Registrarse",
+    "signIn": "Iniciar Sesión",
+    "loginSuccess": "¡Inicio de sesión exitoso!",
+    "loginFailed": "Error al iniciar sesión. Verifique sus credenciales.",
+    "welcomeBack": "¡Bienvenido de nuevo!",
+    "createAccount": "Cree su cuenta"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "totalEquipment": "Total de Equipos",
+    "activeRequests": "Solicitudes Activas",
+    "overdueRequests": "Solicitudes Vencidas",
+    "completedThisMonth": "Completadas Este Mes",
+    "quickActions": "Acciones Rápidas",
+    "newRequest": "Nueva Solicitud",
+    "addEquipment": "Agregar Equipo",
+    "viewReports": "Ver Informes",
+    "recentRequests": "Solicitudes Recientes",
+    "requestOverview": "Resumen de Solicitudes"
+  },
+  "requests": {
+    "title": "Solicitudes de Mantenimiento",
+    "newRequest": "Nueva Solicitud",
+    "search": "Buscar por número, asunto, equipo...",
+    "allTeams": "Todos los Equipos",
+    "allStates": "Todos los Estados",
+    "allPriorities": "Todas las Prioridades",
+    "state": {
+      "new": "Nuevo",
+      "inProgress": "En Progreso",
+      "repaired": "Reparado",
+      "scrap": "Desguace"
+    },
+    "type": {
+      "corrective": "Correctivo",
+      "preventive": "Preventivo"
+    },
+    "priority": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta",
+      "critical": "Crítica"
+    },
+    "filters": {
+      "team": "Todos los Equipos",
+      "category": "Todas las Categorías",
+      "priority": "Todas las Prioridades",
+      "type": "Todos los Tipos",
+      "reset": "Restablecer"
+    },
+    "columns": {
+      "requestNumber": "N° Solicitud",
+      "subject": "Asunto",
+      "equipment": "Equipo",
+      "type": "Tipo",
+      "team": "Equipo",
+      "technician": "Técnico",
+      "scheduled": "Programado",
+      "state": "Estado",
+      "priority": "Prioridad",
+      "actions": "Acciones"
+    }
+  },
+  "equipment": {
+    "title": "Equipos",
+    "allEquipment": "Todos los Equipos",
+    "addEquipment": "Agregar Equipo",
+    "allDepartments": "Todos los Departamentos",
+    "allCategories": "Todas las Categorías",
+    "allStatus": "Todos los Estados",
+    "details": "Información Básica",
+    "purchaseInfo": "Información de Compra",
+    "maintenanceInfo": "Información de Mantenimiento",
+    "maintenanceRequests": "Solicitudes de Mantenimiento",
+    "recentRequests": "Solicitudes Recientes",
+    "fields": {
+      "name": "Nombre del Equipo",
+      "serialNumber": "Número de Serie",
+      "category": "Categoría",
+      "department": "Departamento",
+      "location": "Ubicación",
+      "assignedEmployee": "Empleado Asignado",
+      "purchaseDate": "Fecha de Compra",
+      "warrantyEndDate": "Fin de Garantía",
+      "maintenanceTeam": "Equipo de Mantenimiento",
+      "defaultTechnician": "Técnico Predeterminado",
+      "status": "Estado",
+      "description": "Descripción"
+    },
+    "status": {
+      "active": "Activo",
+      "underMaintenance": "En Mantenimiento",
+      "scrapped": "Desguazado"
+    },
+    "scrapped": "DESGUAZADO"
+  },
+  "teams": {
+    "title": "Equipos de Mantenimiento",
+    "allTeams": "Todos los Equipos",
+    "addTeam": "Agregar Equipo",
+    "teamMembers": "Miembros del Equipo",
+    "assignedEquipment": "Equipos Asignados",
+    "activeRequests": "Solicitudes Activas",
+    "members": "Miembros",
+    "equipment": "Equipos",
+    "requests": "Solicitudes",
+    "fields": {
+      "name": "Nombre del Equipo",
+      "description": "Descripción",
+      "specialization": "Especialización"
+    }
+  },
+  "reports": {
+    "title": "Informes y Análisis",
+    "totalRequests": "Total de Solicitudes",
+    "completed": "Completadas",
+    "scrapped": "Desguazadas",
+    "overdue": "Vencidas",
+    "requestsByTeam": "Solicitudes por Equipo",
+    "requestsByCategory": "Solicitudes por Categoría",
+    "stateDistribution": "Distribución por Estado",
+    "equipmentStatus": "Estado de los Equipos"
+  },
+  "modal": {
+    "newRequest": "Nueva Solicitud de Mantenimiento",
+    "requestDetails": "Detalles de la Solicitud",
+    "markRepaired": "Marcar como Reparado",
+    "confirmScrap": "Confirmar Desguace",
+    "editEquipment": "Editar Equipo",
+    "addEquipment": "Agregar Equipo",
+    "editTeam": "Editar Equipo",
+    "addTeam": "Agregar Equipo",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "submit": "Enviar",
+    "create": "Crear",
+    "update": "Actualizar",
+    "delete": "Eliminar",
+    "close": "Cerrar"
+  },
+  "messages": {
+    "created": "creado exitosamente!",
+    "updated": "actualizado exitosamente!",
+    "deleted": "eliminado exitosamente!",
+    "scrapWarning": "Esta acción marcará el equipo como desguazado y evitará futuras solicitudes de mantenimiento.",
+    "cannotDelete": "No se puede eliminar este elemento porque tiene registros relacionados.",
+    "loading": "Cargando...",
+    "noData": "No hay datos disponibles",
+    "noResults": "No se encontraron resultados",
+    "selectEquipment": "Seleccionar Equipo",
+    "selectTeam": "Seleccionar Equipo",
+    "selectTechnician": "Seleccionar Técnico",
+    "required": "Este campo es obligatorio",
+    "durationRequired": "Ingrese las horas de duración antes de marcar como reparado",
+    "confirmScrapAction": "¡Esta acción no se puede deshacer!"
+  },
+  "calendar": {
+    "prevMonth": "Mes Anterior",
+    "nextMonth": "Mes Siguiente",
+    "preventive": "Preventivo",
+    "corrective": "Correctivo",
+    "overdue": "Vencido",
+    "more": "más"
+  },
+  "common": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "startWork": "Iniciar Trabajo",
+    "markRepaired": "Marcar Reparado",
+    "markScrap": "Marcar Desguace",
+    "viewAll": "Ver Todo",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "export": "Exportar",
+    "print": "Imprimir",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "yes": "Sí",
+    "no": "No",
+    "of": "de",
+    "showing": "Mostrando",
+    "items": "elementos"
+  },
+  "language": {
+    "select": "Idioma",
+    "english": "English",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "portuguese": "Português"
+  }
+}

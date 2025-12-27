@@ -1,0 +1,223 @@
+{
+  "app": {
+    "name": "MMS",
+    "fullName": "Sistema de Gestão de Manutenção"
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "requests": "Solicitações",
+    "kanban": "Quadro Kanban",
+    "listView": "Vista de Lista",
+    "calendar": "Calendário",
+    "equipment": "Equipamentos",
+    "teams": "Equipes",
+    "reports": "Relatórios",
+    "logout": "Sair",
+    "profile": "Perfil",
+    "settings": "Configurações"
+  },
+  "auth": {
+    "login": "Entrar",
+    "register": "Cadastrar",
+    "email": "E-mail",
+    "password": "Senha",
+    "confirmPassword": "Confirmar Senha",
+    "username": "Nome de Usuário",
+    "rememberMe": "Lembrar-me",
+    "forgotPassword": "Esqueceu a senha?",
+    "noAccount": "Não tem uma conta?",
+    "hasAccount": "Já tem uma conta?",
+    "signUp": "Cadastre-se",
+    "signIn": "Entrar",
+    "loginSuccess": "Login realizado com sucesso!",
+    "loginFailed": "Falha no login. Verifique suas credenciais.",
+    "welcomeBack": "Bem-vindo de volta!",
+    "createAccount": "Crie sua conta"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "totalEquipment": "Total de Equipamentos",
+    "activeRequests": "Solicitações Ativas",
+    "overdueRequests": "Solicitações Atrasadas",
+    "completedThisMonth": "Concluídas Este Mês",
+    "quickActions": "Ações Rápidas",
+    "newRequest": "Nova Solicitação",
+    "addEquipment": "Adicionar Equipamento",
+    "viewReports": "Ver Relatórios",
+    "recentRequests": "Solicitações Recentes",
+    "requestOverview": "Visão Geral das Solicitações"
+  },
+  "requests": {
+    "title": "Solicitações de Manutenção",
+    "newRequest": "Nova Solicitação",
+    "search": "Buscar por número, assunto, equipamento...",
+    "allTeams": "Todas as Equipes",
+    "allStates": "Todos os Estados",
+    "allPriorities": "Todas as Prioridades",
+    "state": {
+      "new": "Novo",
+      "inProgress": "Em Andamento",
+      "repaired": "Reparado",
+      "scrap": "Sucateado"
+    },
+    "type": {
+      "corrective": "Corretivo",
+      "preventive": "Preventivo"
+    },
+    "priority": {
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta",
+      "critical": "Crítica"
+    },
+    "filters": {
+      "team": "Todas as Equipes",
+      "category": "Todas as Categorias",
+      "priority": "Todas as Prioridades",
+      "type": "Todos os Tipos",
+      "reset": "Redefinir"
+    },
+    "columns": {
+      "requestNumber": "N° Solicitação",
+      "subject": "Assunto",
+      "equipment": "Equipamento",
+      "type": "Tipo",
+      "team": "Equipe",
+      "technician": "Técnico",
+      "scheduled": "Agendado",
+      "state": "Estado",
+      "priority": "Prioridade",
+      "actions": "Ações"
+    }
+  },
+  "equipment": {
+    "title": "Equipamentos",
+    "allEquipment": "Todos os Equipamentos",
+    "addEquipment": "Adicionar Equipamento",
+    "allDepartments": "Todos os Departamentos",
+    "allCategories": "Todas as Categorias",
+    "allStatus": "Todos os Status",
+    "details": "Informações Básicas",
+    "purchaseInfo": "Informações de Compra",
+    "maintenanceInfo": "Informações de Manutenção",
+    "maintenanceRequests": "Solicitações de Manutenção",
+    "recentRequests": "Solicitações Recentes",
+    "fields": {
+      "name": "Nome do Equipamento",
+      "serialNumber": "Número de Série",
+      "category": "Categoria",
+      "department": "Departamento",
+      "location": "Localização",
+      "assignedEmployee": "Funcionário Designado",
+      "purchaseDate": "Data de Compra",
+      "warrantyEndDate": "Fim da Garantia",
+      "maintenanceTeam": "Equipe de Manutenção",
+      "defaultTechnician": "Técnico Padrão",
+      "status": "Status",
+      "description": "Descrição"
+    },
+    "status": {
+      "active": "Ativo",
+      "underMaintenance": "Em Manutenção",
+      "scrapped": "Sucateado"
+    },
+    "scrapped": "SUCATEADO"
+  },
+  "teams": {
+    "title": "Equipes de Manutenção",
+    "allTeams": "Todas as Equipes",
+    "addTeam": "Adicionar Equipe",
+    "teamMembers": "Membros da Equipe",
+    "assignedEquipment": "Equipamentos Designados",
+    "activeRequests": "Solicitações Ativas",
+    "members": "Membros",
+    "equipment": "Equipamentos",
+    "requests": "Solicitações",
+    "fields": {
+      "name": "Nome da Equipe",
+      "description": "Descrição",
+      "specialization": "Especialização"
+    }
+  },
+  "reports": {
+    "title": "Relatórios e Análises",
+    "totalRequests": "Total de Solicitações",
+    "completed": "Concluídas",
+    "scrapped": "Sucateadas",
+    "overdue": "Atrasadas",
+    "requestsByTeam": "Solicitações por Equipe",
+    "requestsByCategory": "Solicitações por Categoria",
+    "stateDistribution": "Distribuição por Estado",
+    "equipmentStatus": "Status dos Equipamentos"
+  },
+  "modal": {
+    "newRequest": "Nova Solicitação de Manutenção",
+    "requestDetails": "Detalhes da Solicitação",
+    "markRepaired": "Marcar como Reparado",
+    "confirmScrap": "Confirmar Sucateamento",
+    "editEquipment": "Editar Equipamento",
+    "addEquipment": "Adicionar Equipamento",
+    "editTeam": "Editar Equipe",
+    "addTeam": "Adicionar Equipe",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "submit": "Enviar",
+    "create": "Criar",
+    "update": "Atualizar",
+    "delete": "Excluir",
+    "close": "Fechar"
+  },
+  "messages": {
+    "created": "criado com sucesso!",
+    "updated": "atualizado com sucesso!",
+    "deleted": "excluído com sucesso!",
+    "scrapWarning": "Esta ação marcará o equipamento como sucateado e impedirá futuras solicitações de manutenção.",
+    "cannotDelete": "Não é possível excluir este item porque possui registros relacionados.",
+    "loading": "Carregando...",
+    "noData": "Nenhum dado disponível",
+    "noResults": "Nenhum resultado encontrado",
+    "selectEquipment": "Selecionar Equipamento",
+    "selectTeam": "Selecionar Equipe",
+    "selectTechnician": "Selecionar Técnico",
+    "required": "Este campo é obrigatório",
+    "durationRequired": "Por favor, insira as horas de duração antes de marcar como reparado",
+    "confirmScrapAction": "Esta ação não pode ser desfeita!"
+  },
+  "calendar": {
+    "prevMonth": "Mês Anterior",
+    "nextMonth": "Próximo Mês",
+    "preventive": "Preventivo",
+    "corrective": "Corretivo",
+    "overdue": "Atrasado",
+    "more": "mais"
+  },
+  "common": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "startWork": "Iniciar Trabalho",
+    "markRepaired": "Marcar Reparado",
+    "markScrap": "Sucatear",
+    "viewAll": "Ver Todos",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "export": "Exportar",
+    "print": "Imprimir",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "of": "de",
+    "showing": "Exibindo",
+    "items": "itens"
+  },
+  "language": {
+    "select": "Idioma",
+    "english": "English",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "portuguese": "Português"
+  }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        .drag-over { background-color: #dbeafe; border: 2px dashed #3b82f6; }
+        .dragging { opacity: 0.5; transform: rotate(3deg); }
+        
+        .kanban-column { min-height: 400px; }
+        
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        
+        .sidebar-item:hover { background-color: rgba(59,130,246,0.1); }
+        .sidebar-item.active { background-color: rgba(59,130,246,0.2); border-right: 3px solid #3b82f6; }
+        
+        .modal-overlay { background-color: rgba(0,0,0,0.5); backdrop-filter: blur(2px); }
+        
+        .badge-new { background-color: #6b7280; color: white; }
+        .badge-accepted { background-color: #3b82f6; color: white; }
+        .badge-inprogress { background-color: #f59e0b; color: white; }
+        .badge-pendingconfirmation { background-color: #8b5cf6; color: white; }
+        .badge-repaired { background-color: #10b981; color: white; }
+        .badge-scrap { background-color: #ef4444; color: white; }
+        
+        .priority-low { background-color: #9ca3af; color: white; }
+        .priority-medium { background-color: #fbbf24; color: black; }
+        .priority-high { background-color: #f97316; color: white; }
+        .priority-critical { background-color: #ef4444; color: white; }
+        
+        .calendar-day:hover { background-color: #dbeafe; cursor: pointer; }
+        .calendar-event { font-size: 0.65rem; padding: 2px 4px; border-radius: 3px; margin: 1px; }
+        
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .toast { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        [dir="rtl"] .sidebar-item.active { border-right: none; border-left: 3px solid #3b82f6; }
+        [dir="rtl"] .text-right { text-align: left; }
+        [dir="rtl"] .ml-2 { margin-left: 0; margin-right: 0.5rem; }
+        [dir="rtl"] .mr-2 { margin-right: 0; margin-left: 0.5rem; }
+        [dir="rtl"] .mr-3 { margin-right: 0; margin-left: 0.75rem; }
+        
+        /* User avatar colors based on role */
+        .user-avatar-admin { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .user-avatar-manager { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .user-avatar-technician { background: linear-gradient(135deg, #10b981, #059669); }
+        .user-avatar-user { background: linear-gradient(135deg, #6b7280, #4b5563); }
+        .user-avatar-default { background: linear-gradient(135deg, #64748b, #475569); }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-white/80 z-50 flex items-center justify-center hidden">
+        <div class="text-center">
+            <i class="fas fa-spinner fa-spin text-4xl text-blue-500 mb-2"></i>
+            <p class="text-gray-600" data-i18n="messages.loading">Loading...</p>
+        </div>
+    </div>
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-white shadow-lg flex flex-col transition-all duration-300 -translate-x-full md:translate-x-0 absolute md:relative z-20 h-full">
+            <div class="p-4 border-b bg-blue-600">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-tools text-white text-2xl"></i>
+                    <div>
+                        <h1 class="text-white font-bold text-lg" data-i18n="app.name">MMS</h1>
+                        <p class="text-blue-100 text-xs" data-i18n="app.fullName">Maintenance System</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <a href="#" onclick="navigateTo('dashboard')" class="sidebar-item active flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-dashboard">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span data-i18n="nav.dashboard">Dashboard</span>
+                </a>
+                <div class="pt-2 pb-1">
+                    <p class="px-3 text-xs font-semibold text-gray-400 uppercase" data-i18n="nav.requests">Requests</p>
+                </div>
+                <a href="#" onclick="navigateTo('kanban')" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-kanban">
+                    <i class="fas fa-columns w-5"></i>
+                    <span data-i18n="nav.kanban">Kanban Board</span>
+                </a>
+                <a href="#" onclick="navigateTo('requests')" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-requests">
+                    <i class="fas fa-list w-5"></i>
+                    <span data-i18n="nav.listView">List View</span>
+                </a>
+                <a href="#" onclick="navigateTo('calendar')" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-calendar">
+                    <i class="fas fa-calendar-alt w-5"></i>
+                    <span data-i18n="nav.calendar">Calendar</span>
+                </a>
+                
+                <div class="pt-4 pb-1">
+                    <p class="px-3 text-xs font-semibold text-gray-400 uppercase" data-i18n="nav.equipment">Equipment</p>
+                </div>
+                <a href="#" onclick="navigateTo('equipment')" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-equipment">
+                    <i class="fas fa-tools w-5"></i>
+                    <span data-i18n="nav.equipment">Equipment</span>
+                </a>
+                
+                <div class="pt-4 pb-1">
+                    <p class="px-3 text-xs font-semibold text-gray-400 uppercase" data-i18n="nav.teams">Teams</p>
+                </div>
+                <a href="#" onclick="navigateTo('teams')" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-teams">
+                    <i class="fas fa-users w-5"></i>
+                    <span data-i18n="nav.teams">Teams</span>
+                </a>
+                
+                <div class="pt-4 pb-1">
+                    <p class="px-3 text-xs font-semibold text-gray-400 uppercase" data-i18n="nav.reports">Reports</p>
+                </div>
+                <a href="#" onclick="navigateTo('reports')" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700" id="nav-reports">
+                    <i class="fas fa-chart-bar w-5"></i>
+                    <span data-i18n="nav.reports">Reports</span>
+                </a>
+            </nav>
+            
+            <div class="p-4 border-t">
+                <div class="flex items-center gap-3 px-2 py-1">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold" id="userAvatar">
+                        U
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-sm font-semibold text-gray-800 truncate" id="userName">User Name</p>
+                        <p class="text-xs text-gray-500 capitalize" id="userRole">Role</p>
+                    </div>
+                    <button onclick="auth.logout()" class="p-2 text-gray-400 hover:text-red-500 transition" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-10 hidden md:hidden"></div>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <div id="pageTitle">
+                        <h2 class="text-xl font-bold text-gray-800" data-i18n="dashboard.title">Dashboard</h2>
+                        <p class="text-sm text-gray-500" id="breadcrumb">Home</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Language Selector -->
+                    <div class="relative hidden sm:block">
+                        <select id="languageSelector" onchange="switchLanguage(this.value)" 
+                                class="appearance-none bg-gray-100 px-3 py-1.5 pr-8 rounded-lg border-0 text-sm text-gray-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="en">🌐 EN</option>
+                            <option value="es">🌐 ES</option>
+                            <option value="fr">🌐 FR</option>
+                            <option value="pt">🌐 PT</option>
+                            <option value="ar">🌐 AR</option>
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs"></i>
+                    </div>
+                    <button onclick="openNewRequestModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition">
+                        <i class="fas fa-plus"></i>
+                        <span class="hidden sm:inline" data-i18n="requests.newRequest">New Request</span>
+                    </button>
+                    <button onclick="auth.logout()" class="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div id="mainContent" class="flex-1 overflow-auto p-4 md:p-6">
+                <!-- Content will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal()"></div>
+        <div id="modalContent" class="modal-content relative z-10 h-full overflow-auto p-4 flex items-start justify-center">
+            <!-- Modal content will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api-service.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

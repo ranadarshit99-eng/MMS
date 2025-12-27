@@ -1,0 +1,223 @@
+{
+  "app": {
+    "name": "MMS",
+    "fullName": "نظام إدارة الصيانة"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "requests": "الطلبات",
+    "kanban": "لوحة كانبان",
+    "listView": "عرض القائمة",
+    "calendar": "التقويم",
+    "equipment": "المعدات",
+    "teams": "فرق العمل",
+    "reports": "التقارير",
+    "logout": "تسجيل الخروج",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "username": "اسم المستخدم",
+    "rememberMe": "تذكرني",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "hasAccount": "لديك حساب بالفعل؟",
+    "signUp": "إنشاء حساب",
+    "signIn": "تسجيل الدخول",
+    "loginSuccess": "تم تسجيل الدخول بنجاح!",
+    "loginFailed": "فشل تسجيل الدخول. يرجى التحقق من بيانات الاعتماد.",
+    "welcomeBack": "مرحباً بعودتك!",
+    "createAccount": "أنشئ حسابك"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "totalEquipment": "إجمالي المعدات",
+    "activeRequests": "الطلبات النشطة",
+    "overdueRequests": "الطلبات المتأخرة",
+    "completedThisMonth": "المكتملة هذا الشهر",
+    "quickActions": "إجراءات سريعة",
+    "newRequest": "طلب جديد",
+    "addEquipment": "إضافة معدات",
+    "viewReports": "عرض التقارير",
+    "recentRequests": "الطلبات الأخيرة",
+    "requestOverview": "نظرة عامة على الطلبات"
+  },
+  "requests": {
+    "title": "طلبات الصيانة",
+    "newRequest": "طلب جديد",
+    "search": "البحث بالرقم، الموضوع، المعدات...",
+    "allTeams": "جميع الفرق",
+    "allStates": "جميع الحالات",
+    "allPriorities": "جميع الأولويات",
+    "state": {
+      "new": "جديد",
+      "inProgress": "قيد التنفيذ",
+      "repaired": "تم الإصلاح",
+      "scrap": "تم التخريد"
+    },
+    "type": {
+      "corrective": "إصلاحي",
+      "preventive": "وقائي"
+    },
+    "priority": {
+      "low": "منخفضة",
+      "medium": "متوسطة",
+      "high": "عالية",
+      "critical": "حرجة"
+    },
+    "filters": {
+      "team": "جميع الفرق",
+      "category": "جميع الفئات",
+      "priority": "جميع الأولويات",
+      "type": "جميع الأنواع",
+      "reset": "إعادة تعيين"
+    },
+    "columns": {
+      "requestNumber": "رقم الطلب",
+      "subject": "الموضوع",
+      "equipment": "المعدات",
+      "type": "النوع",
+      "team": "الفريق",
+      "technician": "الفني",
+      "scheduled": "المجدول",
+      "state": "الحالة",
+      "priority": "الأولوية",
+      "actions": "الإجراءات"
+    }
+  },
+  "equipment": {
+    "title": "المعدات",
+    "allEquipment": "جميع المعدات",
+    "addEquipment": "إضافة معدات",
+    "allDepartments": "جميع الأقسام",
+    "allCategories": "جميع الفئات",
+    "allStatus": "جميع الحالات",
+    "details": "المعلومات الأساسية",
+    "purchaseInfo": "معلومات الشراء",
+    "maintenanceInfo": "معلومات الصيانة",
+    "maintenanceRequests": "طلبات الصيانة",
+    "recentRequests": "الطلبات الأخيرة",
+    "fields": {
+      "name": "اسم المعدات",
+      "serialNumber": "الرقم التسلسلي",
+      "category": "الفئة",
+      "department": "القسم",
+      "location": "الموقع",
+      "assignedEmployee": "الموظف المخصص",
+      "purchaseDate": "تاريخ الشراء",
+      "warrantyEndDate": "نهاية الضمان",
+      "maintenanceTeam": "فريق الصيانة",
+      "defaultTechnician": "الفني الافتراضي",
+      "status": "الحالة",
+      "description": "الوصف"
+    },
+    "status": {
+      "active": "نشط",
+      "underMaintenance": "قيد الصيانة",
+      "scrapped": "تم التخريد"
+    },
+    "scrapped": "تم التخريد"
+  },
+  "teams": {
+    "title": "فرق الصيانة",
+    "allTeams": "جميع الفرق",
+    "addTeam": "إضافة فريق",
+    "teamMembers": "أعضاء الفريق",
+    "assignedEquipment": "المعدات المخصصة",
+    "activeRequests": "الطلبات النشطة",
+    "members": "الأعضاء",
+    "equipment": "المعدات",
+    "requests": "الطلبات",
+    "fields": {
+      "name": "اسم الفريق",
+      "description": "الوصف",
+      "specialization": "التخصص"
+    }
+  },
+  "reports": {
+    "title": "التقارير والتحليلات",
+    "totalRequests": "إجمالي الطلبات",
+    "completed": "المكتملة",
+    "scrapped": "المُخَرَّدة",
+    "overdue": "المتأخرة",
+    "requestsByTeam": "الطلبات حسب الفريق",
+    "requestsByCategory": "الطلبات حسب الفئة",
+    "stateDistribution": "التوزيع حسب الحالة",
+    "equipmentStatus": "حالة المعدات"
+  },
+  "modal": {
+    "newRequest": "طلب صيانة جديد",
+    "requestDetails": "تفاصيل الطلب",
+    "markRepaired": "وضع علامة كـمُصلح",
+    "confirmScrap": "تأكيد التخريد",
+    "editEquipment": "تعديل المعدات",
+    "addEquipment": "إضافة معدات",
+    "editTeam": "تعديل الفريق",
+    "addTeam": "إضافة فريق",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "submit": "إرسال",
+    "create": "إنشاء",
+    "update": "تحديث",
+    "delete": "حذف",
+    "close": "إغلاق"
+  },
+  "messages": {
+    "created": "تم الإنشاء بنجاح!",
+    "updated": "تم التحديث بنجاح!",
+    "deleted": "تم الحذف بنجاح!",
+    "scrapWarning": "سيؤدي هذا الإجراء إلى تخريد المعدات ومنع طلبات الصيانة المستقبلية.",
+    "cannotDelete": "لا يمكن حذف هذا العنصر，因为它 يحتوي على سجلات ذات صلة.",
+    "loading": "جاري التحميل...",
+    "noData": "لا توجد بيانات متاحة",
+    "noResults": "لم يتم العثور على نتائج",
+    "selectEquipment": "اختر المعدات",
+    "selectTeam": "اختر الفريق",
+    "selectTechnician": "اختر الفني",
+    "required": "هذا الحقل مطلوب",
+    "durationRequired": "الرجاء إدخال ساعات المدة قبل وضع علامة كمُصلح",
+    "confirmScrapAction": "لا يمكن التراجع عن هذا الإجراء!"
+  },
+  "calendar": {
+    "prevMonth": "الشهر السابق",
+    "nextMonth": "الشهر القادم",
+    "preventive": "وقائي",
+    "corrective": "إصلاحي",
+    "overdue": "متأخر",
+    "more": "المزيد"
+  },
+  "common": {
+    "view": "عرض",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "startWork": "بدء العمل",
+    "markRepaired": "وضع علامة كمُصلح",
+    "markScrap": "تخريد",
+    "viewAll": "عرض الكل",
+    "search": "بحث",
+    "filter": "تصفية",
+    "export": "تصدير",
+    "print": "طباعة",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "of": "من",
+    "showing": "عرض",
+    "items": "عناصر"
+  },
+  "language": {
+    "select": "اللغة",
+    "english": "English",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "portuguese": "Português"
+  }
+}

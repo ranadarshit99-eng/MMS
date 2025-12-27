@@ -1,0 +1,19 @@
+# FastAPI and Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Database
+supabase==2.3.4
+
+# Authentication
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.6
+
+# Validation
+pydantic[email]==2.5.3
+
+# Environment
+python-dotenv==1.0.0
+
+# CORS
+fastapi-cors==0.0.7

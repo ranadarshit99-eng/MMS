@@ -1,0 +1,228 @@
+{
+  "app": {
+    "name": "MMS",
+    "fullName": "Maintenance Management System"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "requests": "Requests",
+    "kanban": "Kanban Board",
+    "listView": "List View",
+    "calendar": "Calendar",
+    "equipment": "Equipment",
+    "teams": "Teams",
+    "reports": "Reports",
+    "logout": "Logout",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "username": "Username",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "signUp": "Sign up",
+    "signIn": "Sign in",
+    "loginSuccess": "Login successful!",
+    "loginFailed": "Login failed. Please check your credentials.",
+    "welcomeBack": "Welcome back!",
+    "createAccount": "Create your account"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalEquipment": "Total Equipment",
+    "activeRequests": "Active Requests",
+    "overdueRequests": "Overdue Requests",
+    "completedThisMonth": "Completed This Month",
+    "quickActions": "Quick Actions",
+    "newRequest": "New Request",
+    "addEquipment": "Add Equipment",
+    "viewReports": "View Reports",
+    "recentRequests": "Recent Requests",
+    "requestOverview": "Request Overview"
+  },
+  "requests": {
+    "title": "Maintenance Requests",
+    "newRequest": "New Request",
+    "search": "Search by request number, subject, equipment...",
+    "allTeams": "All Teams",
+    "allStates": "All States",
+    "allPriorities": "All Priorities",
+    "state": {
+      "new": "New",
+      "accepted": "Accepted",
+      "inProgress": "In Progress",
+      "pendingConfirmation": "Pending Confirmation",
+      "repaired": "Closed/Repaired",
+      "scrap": "Scrap"
+    },
+    "type": {
+      "corrective": "Corrective",
+      "preventive": "Preventive"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "filters": {
+      "team": "All Teams",
+      "category": "All Categories",
+      "priority": "All Priorities",
+      "type": "All Types",
+      "reset": "Reset"
+    },
+    "columns": {
+      "requestNumber": "Request #",
+      "subject": "Subject",
+      "equipment": "Equipment/Work Center",
+      "type": "Type",
+      "team": "Team",
+      "technician": "Technician",
+      "scheduled": "Scheduled",
+      "state": "State",
+      "priority": "Priority",
+      "actions": "Actions"
+    },
+    "workCenter": "Work Center",
+    "requestTarget": "Request Target",
+    "selectWorkCenter": "Select Work Center"
+  },
+  "equipment": {
+    "title": "Equipment",
+    "allEquipment": "All Equipment",
+    "addEquipment": "Add Equipment",
+    "allDepartments": "All Departments",
+    "allCategories": "All Categories",
+    "allStatus": "All Status",
+    "details": "Basic Information",
+    "purchaseInfo": "Purchase Information",
+    "maintenanceInfo": "Maintenance Information",
+    "maintenanceRequests": "Maintenance Requests",
+    "recentRequests": "Recent Requests",
+    "fields": {
+      "name": "Equipment Name",
+      "serialNumber": "Serial Number",
+      "category": "Category",
+      "department": "Department",
+      "location": "Location",
+      "assignedEmployee": "Assigned Employee",
+      "purchaseDate": "Purchase Date",
+      "warrantyEndDate": "Warranty End Date",
+      "maintenanceTeam": "Maintenance Team",
+      "defaultTechnician": "Default Technician",
+      "status": "Status",
+      "description": "Description"
+    },
+    "status": {
+      "active": "Active",
+      "underMaintenance": "Under Maintenance",
+      "scrapped": "Scrapped"
+    },
+    "scrapped": "SCRAPPED"
+  },
+  "teams": {
+    "title": "Maintenance Teams",
+    "allTeams": "All Teams",
+    "addTeam": "Add Team",
+    "teamMembers": "Team Members",
+    "assignedEquipment": "Assigned Equipment",
+    "activeRequests": "Active Requests",
+    "members": "Members",
+    "equipment": "Equipment",
+    "requests": "Requests",
+    "fields": {
+      "name": "Team Name",
+      "description": "Description",
+      "specialization": "Specialization"
+    }
+  },
+  "reports": {
+    "title": "Reports & Analytics",
+    "totalRequests": "Total Requests",
+    "completed": "Completed",
+    "scrapped": "Scrapped",
+    "overdue": "Overdue",
+    "requestsByTeam": "Requests by Team",
+    "requestsByCategory": "Requests by Equipment Category",
+    "stateDistribution": "Request State Distribution",
+    "equipmentStatus": "Equipment Status Overview"
+  },
+  "modal": {
+    "newRequest": "New Maintenance Request",
+    "requestDetails": "Request Details",
+    "markRepaired": "Mark as Repaired",
+    "confirmScrap": "Confirm Scrap",
+    "editEquipment": "Edit Equipment",
+    "addEquipment": "Add Equipment",
+    "editTeam": "Edit Team",
+    "addTeam": "Add Team",
+    "cancel": "Cancel",
+    "save": "Save",
+    "submit": "Submit",
+    "create": "Create",
+    "update": "Update",
+    "delete": "Delete",
+    "close": "Close"
+  },
+  "messages": {
+    "created": "created successfully!",
+    "updated": "updated successfully!",
+    "deleted": "deleted successfully!",
+    "scrapWarning": "This action will mark the equipment as scrapped and prevent future maintenance requests.",
+    "cannotDelete": "Cannot delete this item because it has related records.",
+    "loading": "Loading...",
+    "noData": "No data available",
+    "noResults": "No results found",
+    "selectEquipment": "Select Equipment",
+    "selectTeam": "Select Team",
+    "selectTechnician": "Select Technician",
+    "required": "This field is required",
+    "durationRequired": "Please enter duration hours before marking as repaired",
+    "confirmScrapAction": "This action cannot be undone!"
+  },
+  "calendar": {
+    "prevMonth": "Previous Month",
+    "nextMonth": "Next Month",
+    "preventive": "Preventive",
+    "corrective": "Corrective",
+    "overdue": "Overdue",
+    "more": "more"
+  },
+  "common": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "startWork": "Start Work",
+    "markRepaired": "Mark as Repaired",
+    "markScrap": "Mark as Scrap",
+    "viewAll": "View All",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "print": "Print",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "of": "of",
+    "showing": "Showing",
+    "items": "items"
+  },
+  "language": {
+    "select": "Language",
+    "english": "English",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "portuguese": "Português"
+  }
+}
